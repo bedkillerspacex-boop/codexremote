@@ -1,0 +1,17 @@
+[Unit]
+Description=Codex Remote relay server
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/codexremote
+EnvironmentFile=/opt/codexremote/deploy/server/.env
+ExecStart=/usr/bin/node /opt/codexremote/apps/server/dist/index.js
+Restart=always
+RestartSec=3
+User=codexremote
+Group=codexremote
+
+[Install]
+WantedBy=multi-user.target

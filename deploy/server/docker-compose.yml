@@ -1,0 +1,16 @@
+services:
+  codexremote:
+    build:
+      context: ../..
+      dockerfile: apps/server/Dockerfile
+    container_name: codexremote
+    restart: unless-stopped
+    env_file:
+      - .env
+    ports:
+      - "${PUBLISHED_HOST:-127.0.0.1}:8787:8787"
+    volumes:
+      - codexremote-data:/data
+
+volumes:
+  codexremote-data:
